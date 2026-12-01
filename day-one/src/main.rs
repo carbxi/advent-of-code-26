@@ -15,11 +15,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut entries: Vec<_> = counts.iter().collect();
     //Do NOT need to sort here but guess what? It's day 1
     entries.sort_unstable_by(|a, b| b.1.cmp(a.1));
-    let len = entries.len();
-    let low = entries.get(0).unwrap().0 * entries.get(1).unwrap().0 * entries.get(2).unwrap().0;
-    let hgh = entries.get(len - 1).unwrap().0
-        * entries.get(len - 2).unwrap().0
-        * entries.get(len - 3).unwrap().0;
-    println!("Part 1: {hgh}\nPart 2: {low}");
+    let lo = entries.iter().take(3).fold(1, |acc, x| acc * x.0);
+    let hi = entries.iter().rev().take(3).fold(1, |acc, x| acc * x.0);
+    println!("Part 1: {hi}\nPart 2: {lo}");
     Ok(())
 }
