@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
-// There is a nice generalized mode finding algorithm I read about nice
+// There is a nice generalized mode finding algorithm I read about
 // I don't feel like googling it right now
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let file = File::open("input.txt")?;
