@@ -34,22 +34,26 @@ fn letter_to_val(l: char) -> i32 {
 
 //This can be done single pass pretty trivially
 //I thought it out mentally but did not implement it
-//Good thing O(100n) is still O(n) heheh
+//Good thing O(100n) is still O(n) eheheh
 fn part_two(input: &str) -> i32 {
     let new_input = rearrange(input);
     part_one(&new_input)
 }
 
 //Not my best work :(
+//Side note: Is this technically radix sort??
 fn rearrange(input: &str) -> String {
-    let mut map = HashMap::new();
-    for char in input.chars() {
-        map.entry(char).and_modify(|count| *count += 1).or_insert(1);
+    let mut counts = [0; 6];
+    for i in input.chars().map(letter_to_val) {
+        counts[i as usize] += 1;
     }
-    let mut repeats = Vec::new();
-    for char in ['r', 'v', 'b', 'g', 'y', 'o'] {
-        let i = *map.get(&char).unwrap_or(&0);
-        repeats.push(vec![char; i]);
-    }
+    let repeats = [
+        vec!['r'; counts[0]],
+        vec!['v'; counts[5]],
+        vec!['b'; counts[4]],
+        vec!['g'; counts[3]],
+        vec!['y'; counts[2]],
+        vec!['o'; counts[1]],
+    ];
     repeats.iter().flatten().collect()
 }
