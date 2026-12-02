@@ -11,14 +11,25 @@ fn main() -> Result<(), Error> {
 }
 
 fn part_one(input: &str) -> i32 {
-    let letter_map = HashMap::from([('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)]);
     input
         .chars()
-        .map(|char| letter_map.get(&char).unwrap())
+        .map(letter_to_val)
         .fold((0_i32, 0_i32), |(dist, curr), next| {
-            (dist + (*next - curr - 1).rem_euclid(6) + 1, *next)
+            (dist + (next - curr - 1).rem_euclid(6) + 1, next)
         })
         .0
+}
+
+fn letter_to_val(l: char) -> i32 {
+    match l {
+        'r' => 0,
+        'o' => 1,
+        'y' => 2,
+        'g' => 3,
+        'b' => 4,
+        'v' => 5,
+        _ => 0,
+    }
 }
 
 //This can be done single pass pretty trivially
