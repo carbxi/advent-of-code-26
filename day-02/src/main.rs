@@ -39,8 +39,20 @@ fn part_two(input: &str) -> i32 {
 //Some short circuiting to be done here for sure
 fn contains(input: &str) -> [bool; 6] {
     let mut counts = [false; 6];
-    for i in input.chars().map(letter_to_val) {
+    for i in input.chars().map(letter_to_val_2) {
         counts[i as usize] = true;
     }
     counts
+}
+
+fn letter_to_val_2(l: char) -> i32 {
+    match l {
+        'r' => 0,
+        'v' => 1,
+        'b' => 2,
+        'g' => 3,
+        'y' => 4,
+        'o' => 5,
+        _ => 0,
+    }
 }
